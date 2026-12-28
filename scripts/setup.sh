@@ -60,7 +60,10 @@ if [ "$SKIP_RULESETS" -eq 1 ]; then
 else
   for f in "$ROOT"/.github/rulesets/*.json; do
     name="$(basename "$f" .json)"
-    id="$(gh api "repos/$REPO/rulesets" --jq ".[] | select(.name == \"$name\") | .id" 2>/dev/null || true)"
+    # 조회가 실패하면 gh가 오류 본문을 stdout에 내보내므로, 성공했을 때만 id로 쓴다.
+    if ! id="$(gh api "repos/$REPO/rulesets" --jq ".[] | select(.name == \"$name\") | .id" 2>/dev/null)"; then
+      id=""
+    fi
     if [ -n "$id" ]; then
       method=PUT; url="repos/$REPO/rulesets/$id"
     else
