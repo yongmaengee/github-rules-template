@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 룰셋(.github/rulesets/protect-main-develop.json)이 이 잡 이름 `build`의 성공을 머지 조건으로 요구한다.
+  # 잡을 나누더라도 마지막에 전체 결과를 모으는 `build` 잡 이름은 유지한다.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: echo "TODO - 프로젝트의 빌드 · 테스트 명령으로 교체한다"
