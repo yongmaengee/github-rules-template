@@ -42,7 +42,7 @@ echo "기본 브랜치 develop, 머지 후 브랜치 자동 삭제 설정"
 
 # 3. 라벨 ---------------------------------------------------------------
 # GitHub이 새 저장소에 넣는 기본 라벨만 지운다. 직접 만든 라벨은 건드리지 않는다.
-for l in "bug" "documentation" "duplicate" "enhancement" "good first issue" \
+for l in "accessibility" "bug" "documentation" "duplicate" "enhancement" "good first issue" \
          "help wanted" "invalid" "question" "wontfix"; do
   gh label delete "$l" -R "$REPO" --yes 2>/dev/null && echo "기본 라벨 삭제: $l" || true
 done
